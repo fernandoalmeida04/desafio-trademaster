@@ -1,0 +1,111 @@
+# Coleção de exemplos para testar a API do Sistema de Inventário
+
+### 1. Health Check
+GET http://localhost:3000/api/health
+
+### 2. Criar Produto
+POST http://localhost:3000/api/inventory
+Content-Type: application/json
+
+{
+  "sku": "GAMING-LAPTOP-001",
+  "name": "Gaming Laptop Ultra",
+  "description": "Laptop gamer high-end com RTX 4080",
+  "price": 2499.99,
+  "quantity": 25,
+  "minimumStock": 5,
+  "maximumStock": 100,
+  "categories": ["electronics", "gaming", "computers"]
+}
+
+### 3. Listar Produtos
+GET http://localhost:3000/api/inventory
+
+### 4. Ver Produto Específico
+GET http://localhost:3000/api/inventory/LAPTOP-001
+
+### 5. Estatísticas de Inventário
+GET http://localhost:3000/api/inventory/statistics
+
+### 6. Produtos com Estoque Baixo
+GET http://localhost:3000/api/inventory/low-stock
+
+### 7. Recomendações de Reposição
+GET http://localhost:3000/api/inventory/restock-recommendations
+
+### 8. Criar Evento de Venda
+POST http://localhost:3000/api/events
+Content-Type: application/json
+
+{
+  "productSku": "LAPTOP-001",
+  "eventType": "sale",
+  "quantity": 3,
+  "orderId": "ORD-2024-001",
+  "customerId": "CUST-12345",
+  "metadata": {
+    "channel": "online",
+    "discount": 10
+  }
+}
+
+### 9. Criar Evento de Reposição
+POST http://localhost:3000/api/events
+Content-Type: application/json
+
+{
+  "productSku": "MOUSE-001",
+  "eventType": "restock",
+  "quantity": 50
+}
+
+### 10. Criar Múltiplos Eventos
+POST http://localhost:3000/api/events/bulk
+Content-Type: application/json
+
+[
+  {
+    "productSku": "KEYBOARD-001",
+    "eventType": "sale",
+    "quantity": 2
+  },
+  {
+    "productSku": "MONITOR-001",
+    "eventType": "sale",
+    "quantity": 1
+  },
+  {
+    "productSku": "HEADSET-001",
+    "eventType": "return",
+    "quantity": 1
+  }
+]
+
+### 11. Estatísticas de Eventos
+GET http://localhost:3000/api/events/statistics
+
+### 12. Estatísticas de Lotes
+GET http://localhost:3000/api/batch/statistics
+
+### 13. Lotes Recentes
+GET http://localhost:3000/api/batch/recent
+
+### 14. Health do RabbitMQ
+GET http://localhost:3000/api/health/rabbitmq
+
+### 15. Teste de Carga - Eventos de Venda
+POST http://localhost:3000/api/events/bulk
+Content-Type: application/json
+
+[
+  {"productSku": "LAPTOP-001", "eventType": "sale", "quantity": 1},
+  {"productSku": "MOUSE-001", "eventType": "sale", "quantity": 2},
+  {"productSku": "KEYBOARD-001", "eventType": "sale", "quantity": 1},
+  {"productSku": "MONITOR-001", "eventType": "sale", "quantity": 1},
+  {"productSku": "LAPTOP-001", "eventType": "sale", "quantity": 1},
+  {"productSku": "CHAIR-001", "eventType": "sale", "quantity": 1},
+  {"productSku": "MOUSE-001", "eventType": "sale", "quantity": 3},
+  {"productSku": "HEADSET-001", "eventType": "sale", "quantity": 2},
+  {"productSku": "KEYBOARD-001", "eventType": "sale", "quantity": 1},
+  {"productSku": "MONITOR-001", "eventType": "sale", "quantity": 2}
+]
